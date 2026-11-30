@@ -67,10 +67,29 @@ const ok=k=>{try{localStorage.setItem(k[0],k[1]);return localStorage.getItem(k[0
 const ua=navigator.userAgent||'';
 const inApp=/Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly|BytedanceWebview|Twitter/i.test(ua);
 const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const pid=new URLSearchParams(location.search).get('p');
-const it=P[pid];
 const $m=document.getElementById('main');
+/* 購入確認サーバー：Stripeに支払い済みかを確かめ、1回の購入につき3台まで */
+const API='https://manabi-unlock.mamorufukuoka1.workers.dev/verify';
+const REQUIRE_SID=false; /* Stripeの支払いリンク15本に session_id を付けたら true にする */
+const Q=new URLSearchParams(location.search),SID=Q.get('session_id');
+const errCard=(t,m)=>{$m.innerHTML=`<div class="card err"><h1>${t}</h1><p class="what">${m}</p><p class="note">お手数ですが、購入時のメールを添えて下のアドレスまでご連絡ください。すぐに対応します。</p></div>`};
+function devId(){try{let d=localStorage.getItem('mm_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem('mm_dev',d)}return d}catch(e){return 'nostore-'+Math.random().toString(36).slice(2,12)}}
+if(SID){
+ $m.innerHTML='<div class="card hero"><h1>購入を確認しています…</h1><p class="note">数秒で終わります。このままお待ちください。</p></div>';
+ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:SID,dev:devId()})})
+  .then(r=>r.json().then(j=>({st:r.status,j})))
+  .then(({j})=>{
+   if(j.ok&&P[j.p])return render(j.p);
+   if(j.error==='limit')return errCard('この購入はすでに上限の台数で使われています',`1回のご購入で使えるのは${j.max||3}台までです。機種変更などで使えなくなった場合はご連絡ください。`);
+   errCard('購入を確認できませんでした','お支払いの確認がとれませんでした。');
+  })
+  .catch(()=>errCard('通信できませんでした','電波のよいところで、このページをもう一度開いてください。'));
+}else if(REQUIRE_SID){
+ errCard('ページを開けませんでした','購入完了のURLが正しくないようです。');
+}else render(Q.get('p'));
 
+function render(pid){
+const it=P[pid];
 if(!it){
  $m.innerHTML=`<div class="card err"><h1>ページを開けませんでした</h1><p class="what">購入完了のURLが正しくないようです。</p><p class="note">お手数ですが、購入時のメールを添えて下のアドレスまでご連絡ください。すぐに対応します。</p></div>`;
 }else{
@@ -105,6 +124,7 @@ if(!it){
  $m.innerHTML=h;
  const cp=document.getElementById('cp');
  if(cp)cp.onclick=()=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>cp.textContent='コピーしました！').catch(()=>{prompt('このリンクをコピーしてください',u)})};
+}
 }
 </script>
 <script data-goatcounter="https://manabinomikata.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
