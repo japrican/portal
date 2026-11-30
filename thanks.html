@@ -100,9 +100,8 @@ if(!it){
    <p>アプリのようにすぐ開けて、購入の記録も消えにくくなります。</p>
    <ol>${ios?'<li>Safariの下にある共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」をタップ</li>':'<li>Chromeの右上の︙メニューをタップ</li><li>「ホーム画面に追加」をタップ</li>'}</ol>
    <p class="note">使う教科のページを開いてから追加してください。</p></div>
-  <div class="card"><h2><span>2</span>このページをブックマークしてください</h2>
-   <p>もし「購入済み」が消えてしまっても、このページを開けば、もう一度使えるようになります。別の端末で使うときも、その端末でこのページを開いてください。</p>
-   <p class="note">ご家庭でお使いの端末でご利用ください。リンクをほかの人に共有するのはご遠慮ください。</p></div>`;
+  <div class="card"><h2><span>2</span>購入完了のメールは保管してください</h2>
+   <p>機種変更などで「購入済み」が消えてしまったときは、購入時のメールを添えてご連絡ください。確認のうえ、使えるように対応します。</p></div>`;
  $m.innerHTML=h;
  const cp=document.getElementById('cp');
  if(cp)cp.onclick=()=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>cp.textContent='コピーしました！').catch(()=>{prompt('このリンクをコピーしてください',u)})};
