@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<title>学習のきろく｜学びのミカタ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3c3c3c;--body:#4b4b4b;--mute:#777;--line:#e5e5e5;--bg2:#f7f7f7;--green:#58cc02;--green-d:#58a700;--blue:#1cb0f6;--blue-d:#1899d6;--red:#ff4b4b;--round:'M PLUS Rounded 1c','BIZ UDPGothic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg2);color:var(--body);font-family:'BIZ UDPGothic','Hiragino Sans','Noto Sans JP',sans-serif;font-weight:700;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:620px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top b{font-family:var(--round);font-weight:800;font-size:20px;color:var(--ink)}
+.top a{margin-left:auto;font-size:13px;color:var(--blue-d)}
+.kids{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.kid{display:flex;align-items:center;gap:7px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:7px 14px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.kid i{width:12px;height:12px;border-radius:50%}
+.kid.on{border-color:var(--blue);background:#ddf4ff}
+.card{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:20px;padding:16px;margin-bottom:12px}
+h2{font-family:var(--round);font-weight:800;font-size:17px;color:var(--ink);margin-bottom:10px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum div{background:var(--bg2);border-radius:14px;padding:10px 6px;text-align:center}
+.sum b{display:block;font-family:var(--round);font-weight:800;font-size:26px;color:var(--ink);line-height:1.2}
+.sum small{font-size:12px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:120px;margin-top:4px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.bar i{display:block;width:70%;background:var(--green);border-radius:6px 6px 2px 2px;min-height:3px}
+.bar i.z{background:var(--line)}
+.bar span{font-size:11px;color:var(--mute)}.bar em{font-style:normal;font-size:11px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mute);text-align:left;padding:4px 4px 6px;border-bottom:2px solid var(--line)}
+td{padding:9px 4px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+.sub{display:inline-flex;align-items:center;gap:6px}
+.sub i{width:24px;height:24px;border-radius:8px;color:#fff;font-style:normal;font-family:var(--round);font-size:13px;display:flex;align-items:center;justify-content:center}
+.weak li{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.weak li:last-child{border-bottom:0}
+.weak .pc{margin-left:auto;font-family:var(--round);font-weight:800;color:var(--red);white-space:nowrap}
+.weak small{display:block;font-size:12px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);font-size:14px;padding:18px 6px}
+.note{font-size:12px;color:var(--mute);line-height:1.7}
+.tip{background:#fff6e5;border:2px solid #ffd38a;border-radius:14px;padding:10px 12px;font-size:13px;color:#8a5a00;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <svg viewBox="0 0 512 512" width="34" height="34" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#58cc02"/><path d="M256 250V170" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="M256 182C256 130 214 100 158 104C156 160 196 190 256 182Z" fill="#fff"/><path d="M256 170C256 124 292 96 346 98C348 150 312 178 256 170Z" fill="#e9ffd6"/><path d="M84 268C140 248 206 252 256 284C306 252 372 248 428 268V392C372 374 306 378 256 408C206 378 140 374 84 392Z" fill="#fff"/><path d="M256 284V408" stroke="#58cc02" stroke-width="12"/></svg>
+  <b>学習のきろく</b><a href="./">学びのミカタ トップ</a>
+ </div>
+ <div class="kids" id="kids"></div>
+ <div id="out"></div>
+ <p class="note">このきろくは、このスマホ・タブレットの中だけに保存されています（インターネットには送られません）。別の端末で解いた分は、その端末で見られます。<br>2026年12月から記録をはじめたため、それより前に解いた分は入っていません。</p>
+</div>
+<script>
+const APPS=[
+ ['sansu','小','算数','#ff8a00','sansu'],['kokugo-sho','小','国語','#e8508a','kokugo-sho'],['kanji','小','漢字','#ff4b4b','kanji'],
+ ['eigo','小','英語','#ce82ff','eigo'],['shakai-sho','小','社会','#2b8be6','shakai-sho'],['rika-sho','小','理科','#12b5a6','rika-sho'],
+ ['math','中','数学','#ff8a00','math'],['english','中','英語','#ce82ff','english'],['science','中','理科','#12b5a6','science'],
+ ['kokugo','中','国語','#e8508a','Kokugo'],['shakai','中','社会','#2b8be6','shakai'],['history','中','歴史','#a8650a','rekishi'],
+ ['kids','キ','キッズ','#ffb400','kids']];
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function kidsList(){let l=null;try{l=JSON.parse(raw('mikata_kids_v1'))}catch(e){}return l&&l.length?l:[{id:'p1',name:'',c:'#58cc02'}]}
+function logsOf(pid){const sfx=pid==='p1'?'':'@'+pid,out=[];
+ APPS.forEach(a=>{let L=null;try{L=JSON.parse(raw(a[0]+'_log_v1'+sfx))}catch(e){}(L||[]).forEach(x=>out.push({app:a,d:x[0],u:x[1],ok:x[2],g:x[3]}))});return out}
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+let sel=(()=>{const c=raw('mikata_cur_v1');return c||'p1'})();
+function render(){
+ const l=kidsList();if(!l.find(p=>p.id===sel))sel=l[0].id;
+ document.getElementById('kids').innerHTML=l.length>1?l.map((p,i)=>`<button class="kid ${p.id===sel?'on':''}" onclick="sel='${p.id}';render()"><i style="background:${p.c}"></i>${esc(p.name||(i+1)+'人目')}</button>`).join(''):'';
+ const T=today(),all=logsOf(sel),wk=all.filter(x=>T-x.d<7&&T-x.d>=0),mo=all.filter(x=>T-x.d<30&&T-x.d>=0);
+ const me=l.find(p=>p.id===sel),nm=me.name||'';
+ if(!all.length){document.getElementById('out').innerHTML=`<div class="card"><div class="empty">${nm?esc(nm)+'さんの':'まだ'}きろくがありません。<br>アプリで問題をとくと、ここに表示されます。</div></div>`;return}
+ const ok=wk.filter(x=>x.ok).length,days=new Set(wk.map(x=>x.d)).size;
+ let h=`<div class="card"><h2>${nm?esc(nm)+'さんの ':''}この1週間</h2><div class="sum">
+  <div><b>${wk.length}</b><small>といた問題</small></div>
+  <div><b>${wk.length?Math.round(ok/wk.length*100):'-'}<span style="font-size:15px">${wk.length?'%':''}</span></b><small>正答率</small></div>
+  <div><b>${days}<span style="font-size:15px">/7</span></b><small>学習した日</small></div></div>`;
+ const per=[...Array(7)].map((_,i)=>{const d=T-6+i;return wk.filter(x=>x.d===d).length}),mx=Math.max(1,...per);
+ const wd=['日','月','火','水','木','金','土'];
+ h+=`<div class="bars">${per.map((n,i)=>{const dt=new Date((T-6+i)*864e5);return `<div class="bar"><em>${n||''}</em><i class="${n?'':'z'}" style="height:${n?Math.max(6,n/mx*90):3}px"></i><span>${i===6?'今日':wd[dt.getUTCDay()]}</span></div>`}).join('')}</div>`;
+ if(!days)h+=`<div class="tip">この1週間は、まだ学習していません。1日5分からでも大丈夫です。</div>`;
+ h+=`</div>`;
+ // 教科ごと
+ const bySub=APPS.map(a=>{const w=wk.filter(x=>x.app===a),m=all.filter(x=>x.app===a);if(!m.length)return null;
+  const lastU=m[m.length-1];return {a,n:w.length,ok:w.filter(x=>x.ok).length,last:lastU}}).filter(Boolean);
+ h+=`<div class="card"><h2>教科ごと（この1週間）</h2><table><tr><th>教科</th><th>さいきんの単元</th><th style="text-align:right">問題</th><th style="text-align:right">正答率</th></tr>${bySub.map(s=>`<tr><td><span class="sub"><i style="background:${s.a[3]}">${s.a[1]}</i>${s.a[2]}</span></td><td>${esc((s.last.g?s.last.g+' ':'')+s.last.u)}</td><td class="n">${s.n}</td><td class="n">${s.n?Math.round(s.ok/s.n*100)+'%':'-'}</td></tr>`).join('')}</table></div>`;
+ // にがてかも
+ const units={};mo.forEach(x=>{const k=x.app[0]+'|'+x.u;(units[k]=units[k]||{a:x.app,u:x.u,g:x.g,n:0,ok:0});units[k].n++;if(x.ok)units[k].ok++});
+ const weak=Object.values(units).filter(x=>x.n>=3&&x.ok/x.n<.7).sort((p,q)=>p.ok/p.n-q.ok/q.n).slice(0,5);
+ h+=`<div class="card"><h2>もう一度やっておきたい単元</h2>${weak.length?`<ul class="weak">${weak.map(w=>`<li><span class="sub"><i style="background:${w.a[3]}">${w.a[1]}</i></span><div>${esc(w.u)}<small>${w.a[2]}${w.g?'・'+esc(w.g):''}　${w.n}問中 ${w.ok}問正解</small></div><span class="pc">${Math.round(w.ok/w.n*100)}%</span></li>`).join('')}</ul>
+  <div class="tip">正答率が70%より低い単元です（直近30日・3問以上）。アプリでその単元の「ポイント」を読み直してから、もう一度ときなおすのがおすすめです。</div>`:`<div class="empty">直近30日で、正答率が低い単元はありません。この調子！</div>`}</div>`;
+ document.getElementById('out').innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
