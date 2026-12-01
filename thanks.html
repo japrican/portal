@@ -68,7 +68,7 @@ const ua=navigator.userAgent||'';
 const inApp=/Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly|BytedanceWebview|Twitter/i.test(ua);
 const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const $m=document.getElementById('main');
-/* 購入確認サーバー：Stripeに支払い済みかを確かめ、1回の購入につき3台まで */
+/* 購入確認サーバー：Stripeに支払い済みかを確かめ、1回の購入につき単品5台・セット10台まで */
 const API='https://manabi-unlock.mamorufukuoka1.workers.dev/verify';
 const REQUIRE_SID=false; /* Stripeの支払いリンク15本に session_id を付けたら true にする */
 const Q=new URLSearchParams(location.search),SID=Q.get('session_id');
@@ -79,8 +79,8 @@ if(SID){
  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:SID,dev:devId()})})
   .then(r=>r.json().then(j=>({st:r.status,j})))
   .then(({j})=>{
-   if(j.ok&&P[j.p])return render(j.p);
-   if(j.error==='limit')return errCard('この購入はすでに上限の台数で使われています',`1回のご購入で使えるのは${j.max||3}台までです。機種変更などで使えなくなった場合はご連絡ください。`);
+   if(j.ok&&P[j.p])return render(j.p,SID);
+   if(j.error==='limit')return errCard('この購入はすでに上限の台数で使われています',`1回のご購入で使えるのは${j.max||5}台までです。機種変更などで使えなくなった場合はご連絡ください。`);
    errCard('購入を確認できませんでした','お支払いの確認がとれませんでした。');
   })
   .catch(()=>errCard('通信できませんでした','電波のよいところで、このページをもう一度開いてください。'));
@@ -88,7 +88,8 @@ if(SID){
  errCard('ページを開けませんでした','購入完了のURLが正しくないようです。');
 }else render(Q.get('p'));
 
-function render(pid){
+function render(pid,sid){
+const H=sid?'#mm_sid='+encodeURIComponent(sid):'';
 const it=P[pid];
 if(!it){
  $m.innerHTML=`<div class="card err"><h1>ページを開けませんでした</h1><p class="what">購入完了のURLが正しくないようです。</p><p class="note">お手数ですが、購入時のメールを添えて下のアドレスまでご連絡ください。すぐに対応します。</p></div>`;
@@ -100,8 +101,8 @@ if(!it){
   if(L.getItem('bundle_unlocked_v1')!=='true'&&n(['math','english','science','kokugo','shakai','history'],'true')>=4){L.setItem('bundle_unlocked_v1','true');autoMsg='中学生の単品が4教科そろったので、6教科すべて使えるようにしました。'}}catch(e){}
  if(window.gcEv)gcEv('purchase/'+pid,'購入完了 '+name);else window.addEventListener('load',function(){window.gcEv&&gcEv('purchase/'+pid,'購入完了 '+name)});
  const set=Array.isArray(dest);
- const go=set?`<div class="apps">${dest.map(([r,n,l,c])=>`<a href="${B}${r}/"><i style="background:${c}">${l}</i>${n}</a>`).join('')}</div>`
-             :`<a class="btn" href="${B}${dest}/">さっそく はじめる ▶</a>`;
+ const go=set?`<div class="apps">${dest.map(([r,n,l,c])=>`<a href="${B}${r}/${H}"><i style="background:${c}">${l}</i>${n}</a>`).join('')}</div>`
+             :`<a class="btn" href="${B}${dest}/${H}">さっそく はじめる ▶</a>`;
  let h=`<div class="card hero"><div class="ok"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M6 12.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h1>ご購入ありがとうございます</h1>
   <p class="what"><em>${name}</em>が${set?'、6教科すべて':''}使えるようになりました。</p>
@@ -115,10 +116,10 @@ if(!it){
    <p class="note">画面右上（または右下）の「…」から「ブラウザで開く」を選んでも開き直せます。</p>
    <button class="copy" id="cp">このページのリンクをコピー</button></div>`;
  }
- h+=`<div class="card"><h2><span>1</span>ホーム画面に追加しておくと安心です</h2>
-   <p>アプリのようにすぐ開けて、購入の記録も消えにくくなります。</p>
-   <ol>${ios?'<li>Safariの下にある共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」をタップ</li>':'<li>Chromeの右上の︙メニューをタップ</li><li>「ホーム画面に追加」をタップ</li>'}</ol>
-   <p class="note">使う教科のページを開いてから追加してください。</p></div>
+ h+=`<div class="card warn"><h2><span>1</span>かならずホーム画面に追加してください</h2>
+   <p><b>追加しないと、しばらく開かなかったときに「購入済み」が消えて使えなくなることがあります。</b></p>
+   <ol><li>上の「${set?'教科':'さっそく はじめる'}」ボタンで、使う教科のページを開く</li>${ios?'<li>Safariの下にある共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」をタップ</li>':'<li>Chromeの右上の︙メニューをタップ</li><li>「ホーム画面に追加」をタップ</li>'}</ol>
+   <p class="note">このページではなく、<b>教科のページを開いてから</b>追加してください。次からはホーム画面のアイコンから開けば、購入済みのまま使えます。${set?'セットの場合は、よく使う教科を1つずつ追加してください。':''}</p></div>
   <div class="card"><h2><span>2</span>購入完了のメールは保管してください</h2>
    <p>機種変更などで「購入済み」が消えてしまったときは、購入時のメールを添えてご連絡ください。確認のうえ、使えるように対応します。</p></div>`;
  $m.innerHTML=h;
