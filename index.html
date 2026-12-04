@@ -161,6 +161,8 @@ footer{border-top:2px solid var(--line);padding:28px 0 40px;text-align:center;fo
 footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:10px 0}
 footer a:hover{color:var(--blue-d)}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <header><div class="wrap hd">
@@ -337,5 +339,6 @@ document.getElementById('inappCp').onclick=function(){var b=this,l=location.href
 <script>/* アクセス解析：購入ボタンのクリックと購入完了を記録（個人は特定しない） */
 window.gcEv=function(p,t,n){n=n||0;if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}else if(n<20)setTimeout(function(){gcEv(p,t,n+1)},300)};
 document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],button[onclick*="goBuy"],a[data-buy]');if(!el)return;var app=location.pathname.split('/')[1]||'top',set=/goBuySet/.test(el.getAttribute('onclick')||'')||/セット/.test(el.textContent||'');gcEv('buy-click/'+app+(set?'/set':'/single'),'購入ボタン '+app+(set?' セット':' 単品'))},true);</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>
