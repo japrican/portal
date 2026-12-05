@@ -5,7 +5,7 @@
 .card{max-width:460px;margin:0 auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 4px 0 #e2e9f3}
 h1{font-size:22px;margin:0 0 8px}p{line-height:1.8}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .g a{display:block;padding:12px;border-radius:14px;background:#eef4ff;color:#2a6fd0;font-weight:800;text-decoration:none;text-align:center}
-small{color:#6b7a90}h2{font-size:15px;margin:18px 0 0}</style></head>
+.sv{margin-top:16px;padding:14px;border-radius:14px;background:#fff7e0;line-height:1.8;font-size:14px}.sv a{display:inline-block;margin-top:8px;padding:10px 18px;border-radius:12px;background:#f0a020;color:#fff;font-weight:800;text-decoration:none}small{color:#6b7a90}h2{font-size:15px;margin:18px 0 0}</style></head>
 <body><div class="card" id="m"></div>
 <script>
 /* ご紹介用：この端末ではじめて開いた日から20日間、全教科の無料体験になる（購入済みにはしない）。開き直しても期限はのびない */
@@ -21,5 +21,6 @@ function L(a){return a.map(function(x){return '<a href="'+B+x[0]+'/">'+x[1]+'</a
 document.getElementById('m').innerHTML=!ok?'<h1>開けませんでした</h1><p>プライベートブラウズを切って、もう一度開いてください。</p>':
  (over?'<h1>おためし期間は 終わりました</h1><p>20日間 ありがとうございました。つづけて使うときは、各教科の画面から購入できます。</p>'
   :'<h1>20日間の 無料おためしを はじめました</h1><p>この端末では、小学生・中学生の全教科を <b>'+(d.getMonth()+1)+'月'+d.getDate()+'日</b> まで無料で使えます。登録やカードの入力はいりません。</p><small>お子さんが使う端末（スマホ・タブレット）で、このページを開いてください。別の端末で使うときは、その端末でもこのページを開きます。</small>')+
- '<h2>小学生</h2><div class="g">'+L(SHO)+'</div><h2>中学生</h2><div class="g">'+L(CHU)+'</div><h2>キッズ</h2><div class="g"><a href="'+B+'kids/">キッズ</a></div>';
+ '<div class="sv"><b>'+(over?'アンケートに ご協力ください':'使ったあとに アンケートを お願いします')+'</b><br>3分ほどで終わります。いただいた声でアプリを直していきます。<br><a href="https://docs.google.com/forms/d/e/1FAIpQLSfTWPdpeXdBe5G-s0dK3323d_W3Ey8OTFHOWj0IUf76os0D6Q/viewform" target="_blank" rel="noopener">アンケートに答える</a></div>'+
+ (over?'':'<h2>小学生</h2><div class="g">'+L(SHO)+'</div><h2>中学生</h2><div class="g">'+L(CHU)+'</div><h2>キッズ</h2><div class="g"><a href="'+B+'kids/">キッズ</a></div>');
 </script></body></html>
