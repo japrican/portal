@@ -616,7 +616,7 @@ function openSheet(id,trace){
   $('#panel').innerHTML=`<button class="close" data-close aria-label="とじる">×</button>
   <div class="tag">${sj.nm}・${GL(u.g)}・${W[u.g-1][0]}</div><h3 id="ptitle">${u.nm}</h3><p class="desc">${u.ds}</p>
   <div class="stat s${s}">${SM[s]}<span>${s===2?(autoOf(id)===2?'アプリでクリアずみ！':'できた！（自分で記録）'):s===1?(autoOf(id)===1?'とちゅうまで できているよ':'ならった（自分で記録）'):'まだ チャレンジしていないよ'}</span></div>
-  ${sj.map[id]?`<a class="play" href="../${sj.app}/${sj.lv==='sho'?'#stage-'+((sj.map[id].find(i=>!((app[sj.k]||{})[i]>0)))??sj.map[id][0]):''}">${autoOf(id)===2?`${sj.nm}アプリで もう一度チャレンジ ▶`:`${sj.nm}アプリでチャレンジ ▶`}</a>`:`<p class="soon">この単元の問題は、${sj.nm}アプリにただいま準備中です。</p>`}
+  ${sj.map[id]?`<a class="play" href="../${sj.app}/${sj.lv==='sho'?'#stage-'+((sj.map[id].find(i=>!((app[sj.k]||{})[i]>0)))??sj.map[id][0]):'#unit-'+((sj.map[id].find(k=>!((app[sj.k]||{})[k]>0)))??sj.map[id][0])}">${autoOf(id)===2?`${sj.nm}アプリで もう一度チャレンジ ▶`:`${sj.nm}アプリでチャレンジ ▶`}</a>`:`<p class="soon">この単元の問題は、${sj.nm}アプリにただいま準備中です。</p>`}
   ${tip}${tr}<h4>この前に学ぶこと</h4>${li(u.pre)}<h4>この先につながること</h4>${li(next[id]||[])}
   <details class="self"${selfOpen?' open':''}><summary>学校でならった・プリントでできたときは、自分で記録</summary><div class="seg">${LB.map((l,v)=>`<button data-v="${v}" class="${v===(st.s[id]||0)?'on':''}">${SM[v]}${l}</button>`).join('')}</div></details>`;selfOpen=false;
   $('#panel').dataset.id=id;const wasOpen=$('#sheet').classList.contains('on');if(!wasOpen)lastFocus=document.activeElement;$('#sheet').classList.add('on');$('#panel').scrollTop=0;$('#panel .close').focus({preventScroll:true});
