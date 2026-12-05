@@ -70,7 +70,7 @@ const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigat
 const $m=document.getElementById('main');
 /* 購入確認サーバー：Stripeに支払い済みかを確かめ、1回の購入につき単品5台・セット10台まで */
 const API='https://manabi-unlock.mamorufukuoka1.workers.dev/verify';
-const REQUIRE_SID=false; /* Stripeの支払いリンク15本に session_id を付けたら true にする */
+const REQUIRE_SID=true; /* Stripeの支払いリンク15本に session_id を付けたら true にする */
 const Q=new URLSearchParams(location.search),SID=Q.get('session_id');
 const errCard=(t,m)=>{$m.innerHTML=`<div class="card err"><h1>${t}</h1><p class="what">${m}</p><p class="note">お手数ですが、購入時のメールを添えて下のアドレスまでご連絡ください。すぐに対応します。</p></div>`};
 function devId(){try{let d=localStorage.getItem('mm_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem('mm_dev',d)}return d}catch(e){return 'nostore-'+Math.random().toString(36).slice(2,12)}}
