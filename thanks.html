@@ -119,10 +119,11 @@ if(!it){
  h+=`<div class="card warn"><h2><span>1</span>かならずホーム画面に追加してください</h2>
    <p><b>追加しないと、しばらく開かなかったときに「購入済み」が消えて使えなくなることがあります。</b></p>
    <ol><li>上の「${set?'教科':'さっそく はじめる'}」ボタンで、使う教科のページを開く</li>${ios?'<li>Safariの下にある共有ボタン（□に↑）をタップ</li><li>「ホーム画面に追加」をタップ</li>':'<li>Chromeの右上の︙メニューをタップ</li><li>「ホーム画面に追加」をタップ</li>'}</ol>
-   <p class="note">このページではなく、<b>教科のページを開いてから</b>追加してください。次からはホーム画面のアイコンから開けば、購入済みのまま使えます。${set?'セットの場合は、よく使う教科を1つずつ追加してください。':''}</p></div>
+   <p class="note">このページではなく、<b>教科のページを開いてから</b>追加してください。次からはホーム画面のアイコンから開けば、購入済みのまま使えます。${set?'セットの場合は、よく使う教科を1つずつ追加してください。':''}</p><details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;color:#1899d6">📱 絵で見る（追加のしかた）</summary><div id="hwSlot"></div></details></div>
   <div class="card"><h2><span>2</span>購入完了のメールは保管してください</h2>
    <p>機種変更などで「購入済み」が消えてしまったときは、購入時のメールを添えてご連絡ください。確認のうえ、使えるように対応します。</p></div>`;
  $m.innerHTML=h;
+ try{var hs=document.getElementById('hwSlot'),ht=document.getElementById('hwTpl');if(hs&&ht)hs.appendChild(ht.content.cloneNode(true))}catch(e){}
  const cp=document.getElementById('cp');
  if(cp)cp.onclick=()=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>cp.textContent='コピーしました！').catch(()=>{prompt('このリンクをコピーしてください',u)})};
 }
@@ -132,5 +133,47 @@ if(!it){
 <script>/* アクセス解析：購入ボタンのクリックと購入完了を記録（個人は特定しない） */
 window.gcEv=function(p,t,n){n=n||0;if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}else if(n<20)setTimeout(function(){gcEv(p,t,n+1)},300)};
 document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"],button[onclick*="goBuy"],a[data-buy]');if(!el)return;var app=location.pathname.split('/')[1]||'top',set=/goBuySet/.test(el.getAttribute('onclick')||'')||/セット/.test(el.textContent||'');gcEv('buy-click/'+app+(set?'/set':'/single'),'購入ボタン '+app+(set?' セット':' 単品'))},true);</script>
+<template id="hwTpl">
+<style>
+.hw{--hwr:#e22d2d;--hwl:#e5e5e5;--hwm:#777;--hwi:#3c3c3c;--hwg:#58cc02}
+.hw h3{font-size:18px;margin:0 0 6px}.hw>p{font-size:13px;color:var(--hwm);margin:0 0 14px;line-height:1.7}
+.hw .st{margin:0 0 18px;background:#fff;border:2px solid var(--hwl);border-radius:16px;padding:14px 14px 12px}
+.hw .st h4{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:15.5px;font-weight:800;color:var(--hwi)}
+.hw .st .no{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--hwg);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.hw .st svg{width:100%;height:auto;display:block;border-radius:12px}
+.hw .st small{display:block;color:var(--hwm);font-size:12.5px;line-height:1.6;margin:8px 2px 0}
+.hw .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hw .bl{font-size:12px;font-weight:800;color:var(--hwm);margin:0 0 4px}
+@media(max-width:480px){.hw .two{grid-template-columns:1fr}}
+.hw .and{margin-top:6px;border-top:1px dashed var(--hwl);padding-top:10px;font-size:13px;line-height:1.7;color:var(--hwm)}
+</style>
+<div class="hw" id="hwHome">
+ <h3>📱 ホーム画面に追加すると、アプリのように開けます</h3>
+ <p>ホーム画面のアイコンから開くと、ページを閉じても次からすぐに使えます。購入やお試しの記録も、この端末の中に残ります。</p>
+
+ <div class="st"><h4><span class="no">1</span>ブラウザの下のボタンをおす</h4>
+  <div class="two">
+   <div><div class="bl">iPhone（Safari）</div><svg viewBox="0 0 300 132" aria-label="Safariの下の共有ボタン"><rect x="1" y="1" width="298" height="130" rx="16" fill="#fff" stroke="#e5e5e5"/><rect x="22" y="18" width="256" height="32" rx="16" fill="#f2f2f2"/><text x="150" y="39" text-anchor="middle" font-size="13" fill="#777">manabino-mikata.com</text><g stroke="#9a9a9a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="46,82 38,91 46,100"/><polyline points="92,82 100,91 92,100"/><path d="M150 80 v22 M143 87 l7-7 7 7"/><path d="M138 95 v11 h24 v-11"/><rect x="212" y="83" width="16" height="16" rx="3"/><rect x="206" y="89" width="16" height="16" rx="3"/><circle cx="262" cy="91" r="9"/><path d="M268 97 l6 6"/></g><circle cx="150" cy="92" r="25" fill="none" stroke="#e22d2d" stroke-width="4"/></svg></div>
+   <div><div class="bl">iPhone（Chrome）</div><svg viewBox="0 0 300 132" aria-label="Chromeの下のメニューボタン"><rect x="1" y="1" width="298" height="130" rx="16" fill="#fff" stroke="#e5e5e5"/><rect x="22" y="18" width="256" height="32" rx="16" fill="#f2f2f2"/><text x="150" y="39" text-anchor="middle" font-size="13" fill="#777">manabino-mikata.com</text><g stroke="#9a9a9a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="46,82 38,91 46,100"/><polyline points="92,82 100,91 92,100"/><circle cx="150" cy="91" r="9"/><path d="M156 97 l6 6"/><rect x="212" y="83" width="16" height="16" rx="3"/><rect x="206" y="89" width="16" height="16" rx="3"/><circle cx="254" cy="91" r="1.8" fill="#9a9a9a"/><circle cx="262" cy="91" r="1.8" fill="#9a9a9a"/><circle cx="270" cy="91" r="1.8" fill="#9a9a9a"/></g><circle cx="262" cy="92" r="25" fill="none" stroke="#e22d2d" stroke-width="4"/></svg></div>
+  </div>
+  <small>Safariは四角から矢印が出ているマーク、Chromeは「…」です。</small></div>
+
+ <div class="st"><h4><span class="no">2</span>Chromeのときは「共有」をおす</h4>
+  <svg viewBox="0 0 400 150" aria-label="Chromeのメニューで共有をえらぶ"><rect width="400" height="150" rx="14" fill="#f4f4f4"/><g font-size="18" fill="#3c3c3c"><rect x="24" y="14" width="352" height="40" rx="10" fill="#fff"/><text x="70" y="40">英語に翻訳</text><rect x="24" y="58" width="352" height="40" rx="10" fill="#fff"/><text x="70" y="84" font-weight="700">共有</text><rect x="24" y="102" width="352" height="40" rx="10" fill="#fff"/><text x="70" y="128">ブックマークに追加</text></g><g stroke="#3c3c3c" stroke-width="2" fill="none" stroke-linecap="round"><path d="M44 72 v12 M39 76 l5-5 5 5"/><path d="M36 82 v8 h16 v-8"/><path d="M38 118 v14 l6-4 6 4 v-14 z"/><rect x="36" y="26" width="16" height="12" rx="2"/></g><rect x="18" y="52" width="364" height="52" rx="12" fill="none" stroke="#e22d2d" stroke-width="4"/></svg>
+  <small>Safariのときは、この画面は出ません。そのまま次へ。</small></div>
+
+ <div class="st"><h4><span class="no">3</span>「ホーム画面に追加」をえらぶ</h4>
+  <svg viewBox="0 0 400 150" aria-label="共有メニューでホーム画面に追加をえらぶ"><rect width="400" height="150" rx="14" fill="#f4f4f4"/><g font-size="18" fill="#3c3c3c"><rect x="24" y="14" width="352" height="40" rx="10" fill="#fff"/><text x="70" y="40">ページを検索</text><rect x="24" y="58" width="352" height="40" rx="10" fill="#fff"/><text x="70" y="84" font-weight="700">ホーム画面に追加</text><rect x="24" y="102" width="352" height="40" rx="10" fill="#fff"/><text x="70" y="128">マークアップ</text></g><g stroke="#3c3c3c" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="43" cy="33" r="6"/><path d="M48 38 l5 5"/><rect x="36" y="70" width="16" height="16" rx="3"/><path d="M44 74 v8 M40 78 h8"/><circle cx="44" cy="122" r="7"/><text x="44" y="126" font-size="9" text-anchor="middle" fill="#3c3c3c">A</text></g><rect x="18" y="52" width="364" height="52" rx="12" fill="none" stroke="#e22d2d" stroke-width="4"/></svg>
+  <small>下のほうにあります。見えないときは、少し上にスクロールしてください。</small></div>
+
+ <div class="st"><h4><span class="no">4</span>「追加」をおす</h4>
+  <svg viewBox="0 0 400 130" aria-label="ホーム画面に追加の画面で追加をおす"><rect width="400" height="130" rx="14" fill="#f4f4f4"/><circle cx="34" cy="30" r="14" fill="#fff"/><path d="M28 24 l12 12 M40 24 l-12 12" stroke="#3c3c3c" stroke-width="2" stroke-linecap="round"/><text x="200" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#3c3c3c">ホーム画面に追加</text><rect x="316" y="14" width="66" height="34" rx="10" fill="#1cb0f6"/><text x="349" y="37" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">追加</text><rect x="310" y="8" width="78" height="46" rx="14" fill="none" stroke="#e22d2d" stroke-width="4"/><rect x="24" y="66" width="352" height="48" rx="12" fill="#fff"/><rect x="34" y="74" width="32" height="32" rx="8" fill="#58cc02"/><path d="M50 98 V84" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M50 86 C50 80 45 77 39 77 C39 84 44 87 50 86Z M50 85 C50 79 55 76 61 76 C61 83 56 86 50 85Z" fill="#fff"/><text x="78" y="96" font-size="17" fill="#3c3c3c">学びのミカタ</text></svg>
+  <small>名前は変えなくて大丈夫です。</small></div>
+
+ <div class="st"><h4><span class="no">5</span>これでできあがり</h4>
+  <svg viewBox="0 0 400 110" aria-label="ホーム画面に学びのミカタのアイコン"><rect width="400" height="110" rx="14" fill="#e8f0fe"/><g><rect x="40" y="18" width="56" height="56" rx="14" fill="#fff"/><rect x="118" y="18" width="56" height="56" rx="14" fill="#fff"/><rect x="196" y="18" width="56" height="56" rx="14" fill="#58cc02"/><path d="M224 66 V48" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M224 50 C224 40 216 35 206 35 C206 46 214 51 224 50Z M224 49 C224 39 232 34 242 34 C242 45 234 50 224 49Z" fill="#fff"/><rect x="274" y="18" width="56" height="56" rx="14" fill="#fff"/></g><rect x="190" y="12" width="68" height="68" rx="18" fill="none" stroke="#e22d2d" stroke-width="4"/><text x="224" y="98" text-anchor="middle" font-size="13" fill="#3c3c3c">学びのミカタ</text></svg>
+  <small>つぎからは、このアイコンをおすとすぐに開きます。</small>
+  <div class="and"><b>Android（Chrome）のとき</b>：右上の「⋮」→「ホーム画面に追加」または「アプリをインストール」→「追加」。手順は同じです。</div></div>
+</div>
+</template>
 </body>
 </html>
