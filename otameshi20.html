@@ -14,7 +14,9 @@ var DAYS=20,TRIAL=7,ok=true,first=Date.now();
 try{var f0=parseInt(localStorage.getItem('mm_trial20_first')||'0',10);if(f0>0)first=f0;else localStorage.setItem('mm_trial20_first',String(first))}catch(e){ok=false}
 var end=first+DAYS*864e5,start=end-TRIAL*864e5,over=Date.now()>end;
 try{IDS.forEach(function(id){var k='app_trial_start_'+id,cur=parseInt(localStorage.getItem(k)||'0',10);if(cur<start)localStorage.setItem(k,String(start))})}catch(e){ok=false}
-if(ok){location.replace('./?otameshi='+(over?'over':'on'));}
+/* 開いた回数だけを記録（お名前・端末情報は送らない） */
+try{var kind=!ok?'error':(over?'over':(f0>0?'again':'first'));var im=new Image();im.src='https://script.google.com/macros/s/AKfycbynBuOYkaIIY2451yu1Gp40nuhwtIn0iz1yjBwyb7IUfWU4XGDTVpJuX6fAfZT38l0/exec?t='+kind+'&r='+Date.now();}catch(e){}
+if(ok){setTimeout(function(){location.replace('./?otameshi='+(over?'over':'on'))},250);}
 var d=new Date(end),B='https://manabino-mikata.com/';
 var SHO=[['sansu','さんすう'],['kokugo-sho','こくご'],['kanji','かんじ'],['rika-sho','りか'],['shakai-sho','しゃかい'],['eigo','えいご']];
 var CHU=[['math','数学'],['english','英語'],['science','理科'],['Kokugo','国語'],['shakai','社会'],['rekishi','歴史']];
