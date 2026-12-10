@@ -178,11 +178,10 @@ footer a:hover{color:var(--blue-d)}
 <main>
 <section class="wrap hero">
  <div>
-  <p class="eyebrow">学習指導要領にそった、小1〜中3の学習アプリ</p>
   <h1>教科書の基礎の基礎、<br><em>これ1つでまるごと。</em></h1>
-  <p class="lead">小・中学校の6教科を単元ごとにカバー。<br>要点を読んで、問題でたしかめて、つまずいたら前の学年までさかのぼれます。</p>
-  <div class="facts"><span data-i="check">インストール不要</span><span data-i="check">7日間無料・登録なし</span><span data-i="check">買い切り ¥980〜</span><a href="#price" class="fl">料金を見る ›</a></div>
-  <div class="pick" id="pick"><span>学年を選ぶと、下に教科が出てきます</span><div><a href="#apps" data-go="sho" style="--c:#8f5cf0;--d:#6f3fd0"><b>小学生</b><i>小1〜小6</i></a><a href="#apps" data-go="chu" style="--c:#ff8a00;--d:#d97000"><b>中学生</b><i>中1〜中3</i></a><a href="#apps" data-go="you" style="--c:#1cb0f6;--d:#1899d6"><b>キッズ</b><i>3〜6さい</i></a></div></div>
+  <p class="lead">小1〜中3の6教科。つまずいたら前の学年までもどれます。</p>
+  <div class="pick" id="pick"><span>学年をえらぶ</span><div><a href="#apps" data-go="sho" style="--c:#8f5cf0;--d:#6f3fd0"><b>小学生</b><i>小1〜小6</i></a><a href="#apps" data-go="chu" style="--c:#ff8a00;--d:#d97000"><b>中学生</b><i>中1〜中3</i></a><a href="#apps" data-go="you" style="--c:#1cb0f6;--d:#1899d6"><b>キッズ</b><i>3〜6さい</i></a></div></div>
+  <p class="facts1">7日間無料・登録なし　買い切り ¥980〜　<a href="#price">料金 ›</a></p>
   
   
  </div>
@@ -195,7 +194,6 @@ footer a:hover{color:var(--blue-d)}
 
 <section class="sec gray apps" id="apps">
  <div class="wrap">
-  <p class="freeline">どの教科も、まずは7日間無料。登録もいりません。</p>
 
   <div class="pane" id="p-sho">
    <a class="mapc" href="map.html" aria-label="学びの地図をひらく">
@@ -208,7 +206,7 @@ footer a:hover{color:var(--blue-d)}
      <circle cx="30" cy="30" r="9" fill="#fff"/><text x="30" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#2f86e0">★</text>
     </svg>
     <div><small>6教科まとめて見える</small><h3>学びの地図</h3>
-     <p>小1〜中3で学ぶことを、教科ごとの冒険マップに。アプリでクリアしたステージが自動で地図に届き、「つぎはここ！」がひと目でわかります。</p>
+     <p>クリアしたステージが地図に届いて、「つぎはここ！」がひと目でわかります。</p>
      <span class="mgo">地図をひらく ▶</span></div>
    </a>
    <div class="grid" id="g-sho"></div></div>
@@ -223,7 +221,7 @@ footer a:hover{color:var(--blue-d)}
      <circle cx="30" cy="30" r="9" fill="#fff"/><text x="30" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#2f86e0">★</text>
     </svg>
     <div><small>6教科まとめて見える</small><h3>学びの地図</h3>
-     <p>小1〜中3で学ぶことを、教科ごとの冒険マップに。アプリでクリアしたステージが自動で地図に届き、「つぎはここ！」がひと目でわかります。</p>
+     <p>クリアしたステージが地図に届いて、「つぎはここ！」がひと目でわかります。</p>
      <span class="mgo">地図をひらく ▶</span></div>
    </a>
    <div class="grid" id="g-chu"></div></div>
@@ -413,6 +411,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function render(){
  var el=document.getElementById('mmDaybar');if(!el)return;
  var d=new Date(),L=days(),n=L.length,todayDone=L.indexOf(dkey(d))>=0;
+ if(n===0&&!g('mm_pref_v1')){el.style.display='none';return}el.style.display='';
  var date=(d.getMonth()+1)+'月'+d.getDate()+'日（'+YOBI[d.getDay()]+'）';
  var dayTxt=n===0?(KANA?'きょう べんきょうすると 1日目！':'今日 勉強すると 1日目！'):((KANA?'べんきょう ':'勉強 ')+n+'日目'+(todayDone?'':'（きょうは まだ）'));
  var p=g('mm_pref_v1'),wx='';
@@ -460,6 +459,14 @@ window.addEventListener('load',function(){
 .mm-db-grid button.on{background:#e9fbd9;border-color:#58cc02}
 .mm-db-src{font-size:11px;color:#888;text-align:center;margin-top:10px}
 .mm-db-close{appearance:none;-webkit-appearance:none;border:0;background:#f0f0f0;font:inherit;font-weight:800;border-radius:12px;padding:12px;width:100%;margin-top:14px;cursor:pointer}
+.hero h1{margin-top:6px}
+.hero .lead{margin:10px 0 18px}
+.pick>span{font-weight:700;color:var(--ink,#333);font-size:14px}
+.pick>div{max-width:520px}
+.pick a{padding:14px 6px 12px}
+.pick b{font-size:20px}
+.facts1{margin:14px 0 0;font-size:13px;color:var(--mute,#777)}
+.facts1 a{color:#1899d6;font-weight:700;text-decoration:none}
 </style>
 </body>
 </html>
